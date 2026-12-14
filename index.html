@@ -810,57 +810,60 @@ function openModal(s) {
    Las fotos viven en el repositorio como img/<carpeta>/<carpeta>-1.webp, <carpeta>-2.webp, ...
    Opcional: una columna "Imagenes" en la hoja (rutas separadas por coma o |) reemplaza lo de esta lista. */
 const GALLERY_INTERVAL = 4000; // ms entre imágenes
+const GALLERY_MAX = 6;         // máximo de imágenes por socio en la ficha
 const GALLERY_SETS = {
   'AIEP': ['aiep', 5],
-  'Aitue': ['aitue', 16],
+  'Aitue': ['aitue', 6],
   'Anmalú': ['anmalu', 6],
-  'Áridos Alcides Vidal': ['aridos-alcides-vidal', 9],
+  'Áridos Alcides Vidal': ['aridos-alcides-vidal', 6],
   'Bagaro Maderas': ['bagaro-maderas', 6],
   'BIM LAB': ['bim-lab', 3],
   'CFT Santo Tomás': ['cft-santo-tomas', 5],
-  'Constructora CMG': ['constructora-cmg', 7],
+  'Constructora CMG': ['constructora-cmg', 6],
   'Constructora y Arriendo de Maquinaria DLG': ['dlg', 6],
   'JR Construcciones': ['jr-construcciones', 3],
   'Constructora Menpo': ['constructora-menpo', 4],
-  'Ottone Ingeniería y Construcciones': ['ottone', 8],
+  'Ottone Ingeniería y Construcciones': ['ottone', 6],
   'Constructora Pesa': ['constructora-pesa', 4],
   'Construmart': ['construmart', 5],
   'Dadelco': ['dadelco', 5],
   'Easy': ['easy', 5],
-  'Eco Escom': ['eco-escom', 7],
+  'Eco Escom': ['eco-escom', 6],
   'Ecoserggo': ['ecoserggo', 3],
   'FW Materiales': ['fw-materiales', 4],
   'Constructora Hergu': ['constructora-hergu', 5],
-  'Hidrocentro': ['hidrocentro', 7],
-  'Hormibal': ['hormibal', 10],
+  'Hidrocentro': ['hidrocentro', 6],
+  'Hormibal': ['hormibal', 6],
   'IC + Chile': ['ic-chile', 4],
-  'INACAP': ['inacap', 8],
+  'INACAP': ['inacap', 6],
   'Inmobiliaria FG': ['inmobiliaria-fg', 3],
   'Inmobiliaria IMY': ['inmobiliaria-imy', 5],
   'Inmobiliaria Puerto Mayor': ['inmobiliaria-puerto-mayor', 4],
   'Inmobiliaria Valle Verde': ['inmobiliaria-valle-verde', 3],
-  'IPVG': ['ipvg', 7],
+  'IPVG': ['ipvg', 6],
+  'Instituto Profesional Virginio Gómez': ['ipvg', 6],
   'MCT': ['mct', 4],
   'Mosaico': ['mosaico', 4],
-  'PROSIP': ['prosip', 8],
-  'Raigal': ['raigal', 9],
+  'PROSIP': ['prosip', 6],
+  'Raigal': ['raigal', 6],
   'Ríos San Martín': ['rios-san-martin', 4],
-  'Serviterra': ['serviterra', 8],
-  'Seryman': ['seryman', 8],
+  'Serviterra': ['serviterra', 6],
+  'Seryman': ['seryman', 6],
   'Socomel': ['socomel', 4],
-  'Tecno Parischewsky': ['tecno-parischewsky', 11],
+  'Tecno Parischewsky': ['tecno-parischewsky', 6],
   'Constructora José Miguel García': ['constructora-jose-miguel-garcia', 2],
+  'Constructora García': ['constructora-jose-miguel-garcia', 2],
   'Huequecura': ['huequecura', 5],
   'San Agustín': ['san-agustin', 5],
   'Terraporta Propiedades': ['terraporta', 4],
 };
 let galleryTimer = null, galleryIdx = 0, galleryCount = 0;
 function galleryImages(s) {
-  if (s.Imagenes) return s.Imagenes.split(/[,|]/).map(x => x.trim()).filter(Boolean);
+  if (s.Imagenes) return s.Imagenes.split(/[,|]/).map(x => x.trim()).filter(Boolean).slice(0, GALLERY_MAX);
   const set = GALLERY_SETS[(s.Nombre || '').normalize('NFC').trim()];
   if (!set) return [];
   const out = [];
-  for (let i = 1; i <= set[1]; i++) out.push('img/' + set[0] + '/' + set[0] + '-' + i + '.webp');
+  for (let i = 1; i <= Math.min(set[1], GALLERY_MAX); i++) out.push('img/' + set[0] + '/' + set[0] + '-' + i + '.webp');
   return out;
 }
 function setupGallery(s) {
